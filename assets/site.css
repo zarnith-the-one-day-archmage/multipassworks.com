@@ -1,0 +1,86 @@
+/*
+VOICE: plain, confident, brief. A small company that makes things and says so.
+IDEA: a pass. One ticket that admits you to many things (media, software, products).
+PICTURE: a large paper pass with a torn stub and punched holes, on the home page.
+COLOUR and TYPE: stone ground, black ink, brick accent, white paper; Schibsted Grotesk.
+LAYOUT: header, one composed first screen, a short ruled list, company details, footer.
+*/
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(schibsted-grotesk.woff2) format("woff2")}
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#57524b,#a9a299);
+  --paper:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);
+  --font:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--font);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+a{color:inherit;text-decoration-color:var(--brick);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--brick)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px 12px;z-index:9}
+
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 0;display:inline-block}
+nav a[aria-current=page]{color:var(--brick)}
+
+/* home */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;letter-spacing:-.025em;margin:0 0 22px;font-weight:800;text-wrap:balance}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34em;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}.btn.main:hover{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:hover{color:var(--brick);border-color:var(--brick)}
+.pass{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 30px rgb(40 25 15/.18))}
+.pass .paper{fill:var(--paper)}.pass .ink{fill:var(--ink)}.pass .soft{fill:var(--soft)}.pass .brick{fill:var(--brick)}
+.pass .rule{stroke:var(--rule)}.pass .hole{fill:var(--bg)}
+.pass text{font-family:var(--font)}
+@media (prefers-reduced-motion:no-preference){.pass{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}}
+
+.band{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--rule)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.list b{font-size:19px}.list span{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;background:var(--paper);border-radius:14px;overflow:hidden}
+.facts div{padding:22px 24px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:13.5px;color:var(--soft);margin-bottom:4px}.facts dd{margin:0;font-weight:600}
+
+/* text pages */
+.doc{padding-block:clamp(36px,6vw,80px)}
+.doc .wrap{max-width:820px}
+.doc h1{font-size:clamp(34px,4.4vw,48px)}
+.meta{color:var(--soft);margin:0 0 28px}
+.doc h2{font-size:23px;margin:44px 0 10px;letter-spacing:-.01em}
+.doc h3{font-size:18px;margin:26px 0 6px}
+.doc p,.doc li{max-width:68ch}
+.doc ul{padding-left:1.2em}.doc li{margin:6px 0}
+.toc{background:var(--paper);border-radius:12px;padding:18px 22px;margin:0 0 10px}
+.toc ol{margin:0;padding-left:1.4em;columns:2 16em;column-gap:28px}.doc .toc li{margin:0;padding:3px 0;break-inside:avoid}
+.card{background:var(--paper);border-radius:14px;padding:26px 28px;margin:22px 0}
+.card h2{margin-top:0}
+.big{font-size:clamp(20px,2.6vw,26px);font-weight:700;overflow-wrap:anywhere}
+address{font-style:normal}
+
+/* footer */
+.foot{border-top:1px solid var(--rule);font-size:14.5px;color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:26px}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .pass{max-width:460px;margin:0 auto}
+  .what{grid-template-columns:minmax(0,1fr)}
+  .list li{grid-template-columns:minmax(0,1fr)}
+  .facts div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media print{.top nav,.btns,.pass{display:none}body{background:#fff;color:#000}}
